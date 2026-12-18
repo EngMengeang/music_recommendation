@@ -2,11 +2,22 @@
 
 Recommends artists using Last.fm 1K listening history.
 
+## Setup (once)
+
+Needs Python 3.11.
+
+    git clone https://github.com/EngMengeang/music_recommendation.git
+    cd music_recommendation
+    python3.11 -m venv .venv
+    source .venv/bin/activate
+    pip install -r requirements.txt
+
 ## Run
 
-    cd ~/Desktop/music-recommendation
     source .venv/bin/activate
     python src/train.py
+
+The first run downloads the Last.fm data (about 470 MB).
 
 ## Files
 
