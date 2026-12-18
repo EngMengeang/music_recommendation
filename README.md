@@ -1,6 +1,6 @@
 # Music Recommendation System
 
-Music recommendations from listening history and song features, using **KNN, K-means, Logistic Regression, Random Forest and Gradient Boosting**.
+Music recommendations from listening history and song features, using **K-means, Logistic Regression and Random Forest** for artists, and **KNN** for songs from listening history.
 
 ## Artist recommendation (Last.fm 1K)
 
@@ -10,29 +10,27 @@ Music recommendations from listening history and song features, using **KNN, K-m
 
 | Model | Precision@10 | Hit@10 | NDCG@10 |
 |---|---:|---:|---:|
-| **Logistic Regression ranker** | **0.778** | **0.978** | **0.801** |
-| Gradient Boosting ranker | 0.774 | 0.976 | 0.799 |
-| Random Forest ranker | 0.771 | 0.979 | 0.796 |
-| Item-KNN | 0.565 | 0.930 | 0.572 |
-| User-KNN | 0.530 | 0.939 | 0.559 |
+| **Logistic Regression ranker** | **0.779** | **0.980** | **0.802** |
+| Random Forest ranker | 0.774 | 0.980 | 0.797 |
 | K-means groups | 0.457 | 0.908 | 0.478 |
 
 ### New artists only (discovery)
 
 | Model | Precision@10 | Hit@10 | NDCG@10 |
 |---|---:|---:|---:|
-| **Logistic Regression ranker** | **0.083** | **0.469** | **0.092** |
-| Gradient Boosting ranker | 0.081 | 0.457 | 0.089 |
-| Item-KNN | 0.078 | 0.460 | 0.087 |
-| Random Forest ranker | 0.078 | 0.448 | 0.088 |
-| User-KNN | 0.077 | 0.442 | 0.082 |
 | K-means groups | 0.069 | 0.405 | 0.075 |
+| Logistic Regression ranker | 0.069 | 0.401 | 0.073 |
+| Random Forest ranker | 0.062 | 0.388 | 0.066 |
 
 - **Precision@10:** share of the 10 recommended artists that the user went on to play.
 - **Hit@10:** share of users with at least one correct recommendation.
 - **NDCG@10:** like precision, with more credit for correct artists near the top.
 
-The rankers combine the KNN and K-means scores with play history. That history is why they do much better on all artists; for new artists the gain over KNN is small.
+The rankers combine the K-means score with play history. That history is why they do much better on all artists; for new artists they do no better than K-means alone.
+
+## Does more data help?
+
+No. Adding up to 3,968 synthetic users did not improve K-means or Logistic Regression on real users (`notebooks/more_data_experiment.ipynb`).
 
 ## Song recommendation (Spotify tracks)
 
@@ -67,7 +65,7 @@ done
 Run an app:
 
 ```bash
-streamlit run app/streamlit_app.py   # artists for a user
+streamlit run app/streamlit_app.py   # artists for a Last.fm user
 streamlit run app/song_app.py        # similar songs
 ```
 
@@ -76,9 +74,9 @@ streamlit run app/song_app.py        # similar songs
 ```
 music_recommendation/
 ├── app/          # Two Streamlit apps
-├── notebooks/    # 01-03 artist models, K-means + LR, content-based K-means
+├── notebooks/    # 01-03 artist models, K-means + LR, content-based K-means, more-data test
 ├── reports/      # Saved scores
-├── src/          # Data loading, KNN, K-means and rankers
+├── src/          # Data loading, K-means, rankers and history KNN
 └── requirements.txt
 ```
 

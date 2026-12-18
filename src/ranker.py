@@ -1,11 +1,11 @@
-"""Rankers: Logistic Regression, Random Forest and Gradient Boosting.
+"""Rankers: Logistic Regression and Random Forest.
 
-A ranker looks at what KNN and K-means think of an artist, plus the listening history,
+A ranker looks at what K-means thinks of an artist, plus the listening history,
 and predicts: will this user play this artist next?
 """
 import numpy as np
 import pandas as pd
-from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
+from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
@@ -13,18 +13,16 @@ from sklearn.preprocessing import StandardScaler
 import methods as m
 from common import best_settings
 
-PARTS = ["user_knn", "item_knn", "kmeans_groups"]
+PARTS = ["kmeans_groups"]
 RANKERS = {
     "logistic": lambda: make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000)),
     "random_forest": lambda: RandomForestClassifier(n_estimators=100, min_samples_leaf=50, max_samples=0.3,
                                                     n_jobs=1, random_state=42),
-    "gradient_boosting": lambda: HistGradientBoostingClassifier(max_depth=3, learning_rate=0.05, max_iter=150,
-                                                                random_state=42),
 }
 
 
 def part_scores(data, task):
-    """Rank scores from the two KNN models and K-means."""
+    """Rank scores from K-means."""
     ranks = {}
     for name in PARTS:
         scores = getattr(m, name)(data, **best_settings(name, task))

@@ -1,0 +1,5 @@
+training data,rows,all artists,new artists
+real only,703139,0.762,0.062
+real + 992 synthetic,1566706,0.762,0.065
+"real + 1,984 synthetic",2435477,0.762,0.063
+synthetic only,863567,0.762,0.063

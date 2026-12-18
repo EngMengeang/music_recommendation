@@ -1,13 +1,7 @@
 task,method,precision@10,hit@10,ndcg@10,valid precision@10
-all,logistic,0.778,0.978,0.801,0.779
-all,gradient_boosting,0.774,0.976,0.799,0.777
-all,random_forest,0.771,0.979,0.796,0.773
-all,item_knn,0.565,0.93,0.572,0.567
-all,user_knn,0.53,0.939,0.559,0.532
+all,logistic,0.779,0.98,0.802,0.781
+all,random_forest,0.774,0.98,0.797,0.773
 all,kmeans_groups,0.457,0.908,0.478,0.469
-new,logistic,0.083,0.469,0.092,0.08
-new,gradient_boosting,0.081,0.457,0.089,0.078
-new,item_knn,0.078,0.46,0.087,0.076
-new,random_forest,0.078,0.448,0.088,0.075
-new,user_knn,0.077,0.442,0.082,0.074
 new,kmeans_groups,0.069,0.405,0.075,0.066
+new,logistic,0.069,0.401,0.073,0.065
+new,random_forest,0.062,0.388,0.066,0.059
