@@ -1,6 +1,0 @@
-model,test,precision@10,hit@10,users
-most popular,all artists,0.285,0.78,985
-own favourites,all artists,0.721,0.964,985
-ALS,all artists,0.5,0.923,985
-most popular,new artists only,0.052,0.337,980
-ALS,new artists only,0.081,0.46,980

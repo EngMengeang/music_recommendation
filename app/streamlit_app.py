@@ -14,34 +14,36 @@ import streamlit as st
 from sklearn.preprocessing import normalize
 
 import methods as m
-from common import CACHE, Data, best_settings, top10
-
-# the blend that won for new artists (see notebooks/05_hybrid_ranker.ipynb)
-BLEND = {"ease": 2, "pure_svd": 2, "als": 0.5}
-NEXT_HALF_LIFE = 90  # days, chosen on the validation part (notebook 01)
+import ranker as rk
+from common import CACHE, RESULTS, TASKS, Data, top10
 
 
-@st.cache_resource(show_spinner="Training the models (about a minute, only the first time)...")
+def best_ranker(task):
+    """The ranker with the best valid score (see notebooks/02_rankers.ipynb)."""
+    table = pd.read_csv(RESULTS / "02_rankers.csv")
+    table = table[(table["task"] == task) & (table["split"] == "valid")]
+    return table.loc[table["precision@10"].idxmax(), "method"]
+
+
+@st.cache_resource(show_spinner="Training the models (a few minutes, only the first time)...")
 def load():
-    data = Data("test")  # models learn from the older 90% of each user's history
+    learn_data, data = Data("valid"), Data("test")
+    top, used = {}, {}
+    for task, new_only in TASKS.items():
+        used[task] = best_ranker(task)
+        learn = rk.make_pairs(learn_data, rk.part_scores(learn_data, task), task)
+        final = rk.make_pairs(data, rk.part_scores(data, task), task)
+        columns = rk.features(learn)
+        model = rk.RANKERS[used[task]]().fit(learn[columns], learn["label"])
+        predictions = model.predict_proba(final[columns])[:, 1]
+        top[task] = top10(rk.to_matrix(data.shape, final, predictions), data.R, new_only)
 
-    # new artists: blend of EASE, SVD and ALS
-    total = 0
-    for name, weight in BLEND.items():
-        scores = getattr(m, name)(data, **best_settings(name, "new"))
-        scores[data.R.nonzero()] = m.LOW
-        total = total + weight * m.rank_score(scores)
-    discover = top10(total, data.R, new_only=True)
-
-    # likely to play next: recent favourites
-    play_next = top10(m.recent_favourites(data, NEXT_HALF_LIFE), data.R, new_only=False)
-
-    # similar artists, for someone who is not in the dataset
+    # similar artists, for someone who is not in the dataset (item-KNN with cosine similarity)
     popular = m.top_artists(data, 10000)
     similar = normalize(m.weigh(data.R, "log")[:, popular].tocsr(), axis=0).tocsc()
 
     names = pd.read_parquet(CACHE / "names.parquet")["artist_name"].tolist()
-    return data, discover, play_next, popular, similar, names
+    return data, top, used, popular, similar, names
 
 
 def show(artists, names, played_later=None):
@@ -55,7 +57,7 @@ st.set_page_config(page_title="Music Recommender", page_icon="🎵", layout="wid
 st.title("🎵 Music Recommender")
 st.caption("Built on Last.fm 1K listening history: 992 users and 83,905 artists.")
 
-data, discover, play_next, popular, similar, names = load()
+data, top, used, popular, similar, names = load()
 user_tab, pick_tab = st.tabs(["Recommend for a user", "Pick artists you like"])
 
 with user_tab:
@@ -69,12 +71,12 @@ with user_tab:
         show(history.indices[np.argsort(-history.data)][:10], names)
     with middle:
         st.subheader("Discover new artists")
-        st.caption("Blend of EASE, SVD and ALS. Never played before.")
-        show(discover[user], names, later)
+        st.caption(f"{used['new'].replace('_', ' ').title()}. Never played before.")
+        show(top["new"][user], names, later)
     with right:
         st.subheader("Likely to play next")
-        st.caption("Recent favourites.")
-        show(play_next[user], names, later)
+        st.caption(f"{used['all'].replace('_', ' ').title()}.")
+        show(top["all"][user], names, later)
     st.info("✅ means the user really played that artist in the newest 10% of their history, "
             "which the models did not see.")
 

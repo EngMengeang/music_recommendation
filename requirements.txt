@@ -2,10 +2,8 @@ pandas
 pyarrow
 numpy
 scipy
-implicit
 scikit-learn
 matplotlib
 ipykernel
 nbconvert
-torch
 streamlit

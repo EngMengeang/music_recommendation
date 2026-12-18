@@ -1,0 +1,5 @@
+model,test,precision@10,hit@10,users
+LR,all artists,0.762,0.975,985
+K-means,all artists,0.445,0.904,985
+K-means,new artists only,0.069,0.402,980
+LR,new artists only,0.062,0.366,980
