@@ -1,0 +1,19 @@
+method,task,split,settings,precision@10,hit@10,ndcg@10
+blend,all,valid,"{'recent_favourites': 2, 'next_artist': 1, 'ease': 0.5}",0.7664647,,
+blend,all,test,"{'recent_favourites': 2, 'next_artist': 1, 'ease': 0.5}",0.7656852,0.9695431472081218,0.7862303044879033
+blend,new,valid,"{'ease': 2, 'pure_svd': 2, 'als': 0.5}",0.0892562,,
+blend,new,test,"{'ease': 2, 'pure_svd': 2, 'als': 0.5}",0.09459184,0.5193877551020408,0.10223815274002443
+ranker_lr,all,valid,cross-validation,0.75585866,0.9656565656565657,0.7798879084445061
+ranker_lr,all,test,cross-validation,0.76294416,0.9746192893401016,0.7857270259820757
+ranker_forest,all,valid,cross-validation,0.7744444,0.9747474747474747,0.7982947687641354
+ranker_forest,all,test,cross-validation,0.7766498,0.9746192893401016,0.799515816966156
+ranker_boosting,all,valid,cross-validation,0.77686864,0.9747474747474747,0.801129613640203
+ranker_boosting,all,test,cross-validation,0.7780711,0.9786802030456853,0.8002304515461723
+lr_three_features,all,valid,cross-validation,0.7669697,0.9717171717171718,0.789774370803856
+lr_three_features,all,test,cross-validation,0.7602031,0.9746192893401016,0.7826511046324156
+ranker_lr,new,valid,cross-validation,0.08574381,0.4772727272727273,0.09382596607690188
+ranker_lr,new,test,cross-validation,0.093877554,0.5153061224489796,0.10196876458443853
+ranker_forest,new,valid,cross-validation,0.08615703,0.4762396694214876,0.09461060369299594
+ranker_forest,new,test,cross-validation,0.09479592,0.513265306122449,0.10209578930564955
+ranker_boosting,new,valid,cross-validation,0.08471075,0.47520661157024796,0.0911514571158718
+ranker_boosting,new,test,cross-validation,0.096224494,0.5224489795918368,0.10312565700938076

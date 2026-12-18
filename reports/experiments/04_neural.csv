@@ -1,0 +1,15 @@
+method,task,split,settings,precision@10,hit@10,ndcg@10
+autoencoder,all,valid,"{""hidden"": 200, ""latent"": 64, ""epochs"": 10}",0.27848485,0.7454545454545455,0.2973328237164037
+autoencoder,new,valid,"{""hidden"": 200, ""latent"": 64, ""epochs"": 10}",0.047727272,0.30991735537190085,0.051754317400470366
+autoencoder,all,valid,"{""hidden"": 200, ""latent"": 64, ""epochs"": 30}",0.43959597,0.8797979797979798,0.4563697604645463
+autoencoder,new,valid,"{""hidden"": 200, ""latent"": 64, ""epochs"": 30}",0.06828513,0.4059917355371901,0.0739292983428913
+autoencoder,all,valid,"{""hidden"": 200, ""latent"": 64, ""epochs"": 80}",0.529798,0.9393939393939394,0.5508944552517258
+autoencoder,new,valid,"{""hidden"": 200, ""latent"": 64, ""epochs"": 80}",0.06869835,0.4152892561983471,0.0744066997713058
+autoencoder,all,valid,"{""hidden"": 600, ""latent"": 200, ""epochs"": 10}",0.36101007,0.8323232323232324,0.37537337651507446
+autoencoder,new,valid,"{""hidden"": 600, ""latent"": 200, ""epochs"": 10}",0.05909091,0.368801652892562,0.06226053661810572
+autoencoder,all,valid,"{""hidden"": 600, ""latent"": 200, ""epochs"": 30}",0.50939393,0.9252525252525252,0.5302494894088652
+autoencoder,new,valid,"{""hidden"": 600, ""latent"": 200, ""epochs"": 30}",0.065909095,0.3956611570247934,0.07042245974806552
+autoencoder,all,valid,"{""hidden"": 600, ""latent"": 200, ""epochs"": 80}",0.6080808,0.9626262626262626,0.6340722491927963
+autoencoder,new,valid,"{""hidden"": 600, ""latent"": 200, ""epochs"": 80}",0.06559917,0.4059917355371901,0.06795911432868398
+autoencoder,all,test,"{""hidden"": 600, ""latent"": 200, ""epochs"": 80}",0.5990863,0.9563451776649746,0.6191184258256537
+autoencoder,new,test,"{""hidden"": 200, ""latent"": 64, ""epochs"": 80}",0.06887755,0.413265306122449,0.0732247129089522
