@@ -96,10 +96,26 @@ done
 
 The saved outputs can be read without running anything.
 
+## Demo app
+
+    streamlit run app/streamlit_app.py
+
+Pick a user to see their recommendations, or pick artists you like to get similar ones.
+
+## Song recommender
+
+    streamlit run app/song_app.py
+
+Needs `clean_track.csv` (Spotify tracks) in `data/raw/`.
+
+1. **Similar songs:** K-means clusters, then Euclidean distance.
+2. **From listening history:** KNN with cosine similarity on a **synthetic** history of 15 users.
+
 ## Project structure
 
 ```
 music_recommendation/
+├── app/                  # Streamlit demo
 ├── notebooks/            # 01 to 06: experiments, plus K-means and LR
 ├── reports/
 │   ├── experiments/      # Scores for every method and setting
