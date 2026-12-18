@@ -34,7 +34,7 @@ No. Adding up to 3,968 synthetic users did not improve K-means or Logistic Regre
 
 ## Song recommendation (Spotify tracks)
 
-`app/song_app.py` has two parts:
+The app has two song pages:
 
 1. **Similar songs:** K-means on audio features and genre (K = 100), then Euclidean distance inside the cluster.
 2. **From listening history:** KNN with cosine similarity on a **synthetic** history of 15 users.
@@ -62,18 +62,17 @@ for n in notebooks/0*.ipynb; do
 done
 ```
 
-Run an app:
+Run the app:
 
 ```bash
-streamlit run app/streamlit_app.py   # artists for a Last.fm user
-streamlit run app/song_app.py        # similar songs
+streamlit run app/streamlit_app.py   # one app, pages in the left menu
 ```
 
 ## Project structure
 
 ```
 music_recommendation/
-├── app/          # Two Streamlit apps
+├── app/          # Streamlit app with three pages
 ├── notebooks/    # 01-03 artist models, K-means + LR, content-based K-means, more-data test
 ├── reports/      # Saved scores
 ├── src/          # Data loading, K-means, rankers and history KNN
