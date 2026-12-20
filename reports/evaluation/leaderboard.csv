@@ -1,0 +1,14 @@
+task,method,precision@10,hit@10,ndcg@10,valid precision@10
+all,logistic,0.778,0.983,0.802,0.78
+all,random_forest,0.771,0.976,0.796,0.772
+all,own_history,0.72,0.965,0.745,0.731
+all,gmm_soft,0.455,0.903,0.476,0.469
+all,gmm_groups,0.446,0.898,0.463,0.459
+all,kmeans_groups,0.452,0.903,0.469,0.451
+all,popularity,0.285,0.78,0.307,0.281
+new,gmm_soft,0.068,0.397,0.075,0.066
+new,kmeans_groups,0.066,0.392,0.071,0.066
+new,logistic,0.062,0.385,0.071,0.065
+new,gmm_groups,0.067,0.386,0.074,0.064
+new,random_forest,0.055,0.368,0.063,0.058
+new,popularity,0.052,0.341,0.057,0.05

@@ -1,0 +1,10 @@
+{
+  "k_users": 32,
+  "k_artists": 20,
+  "k_songs": 100,
+  "genre_weight": 3.0,
+  "gmm_covariance": "diag",
+  "k_gmm_users": 48,
+  "k_gmm_artists": 20,
+  "k_gmm_songs": 100
+}

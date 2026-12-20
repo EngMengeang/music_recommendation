@@ -1,0 +1,5 @@
+,same genre,sound distance,neighbour recall
+random,0.013,3.961,0.0
+exact nearest,1.0,1.236,1.0
+K-means cluster + distance,0.994,1.241,0.929
+GMM cluster + distance,0.998,1.267,0.946

@@ -1,7 +1,0 @@
-task,method,precision@10,hit@10,ndcg@10,valid precision@10
-all,logistic,0.779,0.98,0.802,0.781
-all,random_forest,0.774,0.98,0.797,0.773
-all,kmeans_groups,0.457,0.908,0.478,0.469
-new,kmeans_groups,0.069,0.405,0.075,0.066
-new,logistic,0.069,0.401,0.073,0.065
-new,random_forest,0.062,0.388,0.066,0.059

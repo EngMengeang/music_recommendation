@@ -4,6 +4,9 @@ numpy
 scipy
 scikit-learn
 matplotlib
+joblib
+pyyaml
+altair
+streamlit
 ipykernel
 nbconvert
-streamlit
